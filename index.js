@@ -66,10 +66,11 @@ const IDLE_SWEEP_MS = 60000
 const DEFAULT_SSH_PORT = 22
 
 /**
- * The Connection service supplies the browser-trust fence; the Web server hosts
- * the route the page calls.
+ * The Web server hosts the route the page calls. Since DSH 0.3 the server
+ * admits authenticated requests itself, so the plugin no longer needs the
+ * Connection service's removed `requestRejection` helper.
  */
-export const inject = ['connection', 'webServer']
+export const inject = ['webServer']
 
 /**
  * Read a plain JSON object.
@@ -1240,12 +1241,6 @@ export function apply(ctx) {
       response.end(JSON.stringify(envelope))
     }
     try {
-      const rejection = ctx.connection.requestRejection(request)
-      if (rejection !== undefined) {
-        response.writeHead(rejection)
-        response.end(rejection === 401 ? 'unauthorized' : 'forbidden')
-        return
-      }
       if (request.method !== 'POST') {
         reply(405, { ok: false, error: { message: 'only POST is supported' } })
         return
@@ -1536,6 +1531,7 @@ export function apply(ctx) {
       ctx.webServer.register({
         kind: 'prefix',
         path: ROUTE_PATH,
+        auth: 'required',
         handler: (request, response) => {
           void handleRequest(request, response)
         },

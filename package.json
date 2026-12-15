@@ -1,6 +1,6 @@
 {
   "name": "dsh-remote-servers",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Remote server management for DeepSeek Harness: SSH terminal, SFTP file browser, and agent tools for operating saved servers.",
   "type": "module",
   "license": "MIT",
@@ -46,6 +46,9 @@
   },
   "dependencies": {
     "ssh2": "^1.17.0"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
   },
   "publishConfig": {
     "access": "public"
