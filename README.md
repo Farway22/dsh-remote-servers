@@ -32,6 +32,16 @@ directory from the Harness **Plugins** page, or install it with the
 target. The plugin row is enabled for the whole profile and the sidebar entry
 appears (refresh the Web page once if needed).
 
+To install this fork from GitHub, add the compatibility branch:
+
+```sh
+dsh plugin --profile desktop add "github:Farway22/dsh-remote-servers#compat/dsh-0.3"
+```
+
+Use `--profile web` for a Web profile. Once the compatibility pull request is
+merged, the default branch can be installed as
+`github:Farway22/dsh-remote-servers`.
+
 ## Use
 
 1. Open **远程服务器** in the left sidebar.
