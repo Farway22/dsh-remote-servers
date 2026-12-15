@@ -21,12 +21,26 @@ on first connection.
 
 ## Install
 
-Requires DeepSeek Harness 0.2.2-rc.1 or newer.
+Requires DeepSeek Harness 0.3.0-rc.2 or newer.
 
-From the Harness **Plugins** page, install the bundle `dsh-remote-servers` (or use
-the `plugin_manager` tool with `install_bundle` and the package spec
-`dsh-remote-servers@1.0.0`). The plugin row is enabled for the whole profile and
-the sidebar entry appears (refresh the Web page once if needed).
+This is a local compatibility fork of `dsh-remote-servers@1.0.0`. DSH 0.3
+removed `ctx.connection.requestRejection`; this fork relies on the WebServer's
+default authenticated route admission (`auth: 'required'`) instead, and declares
+`engines.dsh` so future DSH upgrades can check compatibility. Install this
+directory from the Harness **Plugins** page, or install it with the
+`plugin_manager` tool and the absolute package directory as `install_bundle`'s
+target. The plugin row is enabled for the whole profile and the sidebar entry
+appears (refresh the Web page once if needed).
+
+To install this fork from GitHub, add the compatibility branch:
+
+```sh
+dsh plugin --profile desktop add "github:Farway22/dsh-remote-servers#compat/dsh-0.3"
+```
+
+Use `--profile web` for a Web profile. Once the compatibility pull request is
+merged, the default branch can be installed as
+`github:Farway22/dsh-remote-servers`.
 
 ## Use
 
