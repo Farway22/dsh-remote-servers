@@ -1,0 +1,4 @@
+- insert:
+    - id: 'dsh-remote-servers:main'
+      name: 'dsh-remote-servers'
+      config: {}

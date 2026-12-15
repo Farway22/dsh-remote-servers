@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Remote servers",
+    "description": "Connect to and manage remote servers over SSH: add servers, test connections, and let the agent run commands to operate them."
+  }
+}
